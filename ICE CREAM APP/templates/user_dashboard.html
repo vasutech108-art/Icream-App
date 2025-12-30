@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}User Dashboard{% endblock %}
+
+{% block extra_css %}
+<style>
+    .ice-cream-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 25px;
+        margin-top: 30px;
+    }
+    
+    .ice-cream-card {
+        border: 2px solid #ddd;
+        border-radius: 15px;
+        padding: 20px;
+        text-align: center;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .ice-cream-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    
+    .ice-cream-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 15px;
+    }
+    
+    .ice-cream-card h3 {
+        color: #ff6b6b;
+        margin-bottom: 10px;
+        font-size: 1.3em;
+    }
+    
+    .ice-cream-card p {
+        color: #666;
+        margin-bottom: 15px;
+        line-height: 1.5;
+    }
+    
+    .price {
+        font-size: 1.8em;
+        color: #28a745;
+        font-weight: bold;
+        margin: 15px 0;
+    }
+    
+    .booking-form {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        align-items: center;
+        margin-top: 15px;
+    }
+    
+    .booking-form input {
+        width: 80px;
+        text-align: center;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="nav">
+    <a href="{{ url_for('user_dashboard') }}">Browse Ice Creams</a>
+    <a href="{{ url_for('my_bookings') }}">My Bookings</a>
+    <a href="{{ url_for('user_logout') }}">Logout</a>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div class="flash-messages">
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
+<div class="header">
+    <h1>🍦 Welcome, {{ session.user_username }}!</h1>
+    <p>Choose your favorite ice cream and place your order</p>
+</div>
+
+{% if ice_creams %}
+    <div class="ice-cream-grid">
+        {% for ice_cream in ice_creams %}
+            <div class="ice-cream-card">
+                <img src="{{ ice_cream.image_url }}" alt="{{ ice_cream.name }}" onerror="this.src='/static/default_ice_cream.png'">
+                <h3>{{ ice_cream.name }}</h3>
+                <p>{{ ice_cream.description }}</p>
+                <div class="price">${{ "%.2f"|format(ice_cream.price) }}</div>
+                
+                <form method="POST" action="{{ url_for('book_ice_cream', ice_cream_id=ice_cream.id) }}" class="booking-form">
+                    <label for="quantity_{{ ice_cream.id }}">Quantity:</label>
+                    <input type="number" id="quantity_{{ ice_cream.id }}" name="quantity" value="1" min="1" max="10" required>
+                    <button type="submit" class="btn">Book Now</button>
+                </form>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p style="text-align: center; color: #666; padding: 40px; font-size: 1.2em;">
+        No ice creams available at the moment. Please check back later!
+    </p>
+{% endif %}
+{% endblock %}

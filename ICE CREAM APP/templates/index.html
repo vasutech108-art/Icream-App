@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome - Ice Cream Booking{% endblock %}
+
+{% block extra_css %}
+<style>
+    .welcome {
+        text-align: center;
+        padding: 50px 0;
+    }
+    
+    .welcome h1 {
+        font-size: 3em;
+        color: #ff6b6b;
+        margin-bottom: 20px;
+    }
+    
+    .welcome p {
+        font-size: 1.2em;
+        color: #666;
+        margin-bottom: 40px;
+    }
+    
+    .login-options {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+    
+    .login-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 40px;
+        border-radius: 15px;
+        color: white;
+        text-align: center;
+        min-width: 250px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        transition: transform 0.3s;
+    }
+    
+    .login-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .login-card h2 {
+        margin-bottom: 20px;
+    }
+    
+    .login-card .btn {
+        background: white;
+        color: #667eea;
+        font-weight: bold;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="welcome">
+    <h1>🍦 Ice Cream Booking System</h1>
+    <p>Choose your delicious ice cream and book it online!</p>
+    
+    <div class="login-options">
+        <div class="login-card">
+            <h2>Admin Login</h2>
+            <p>Manage ice creams and view bookings</p>
+            <a href="{{ url_for('admin_login') }}" class="btn">Admin Login</a>
+        </div>
+        
+        <div class="login-card">
+            <h2>User Login</h2>
+            <p>Browse and book ice creams</p>
+            <a href="{{ url_for('user_login') }}" class="btn">User Login</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

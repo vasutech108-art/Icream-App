@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}My Bookings{% endblock %}
+
+{% block extra_css %}
+<style>
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+    
+    th, td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+    
+    th {
+        background: #ff6b6b;
+        color: white;
+        font-weight: bold;
+    }
+    
+    tr:hover {
+        background: #f9f9f9;
+    }
+    
+    .status {
+        padding: 5px 10px;
+        border-radius: 5px;
+        background: #ffc107;
+        color: white;
+        font-weight: bold;
+    }
+    
+    .total-section {
+        text-align: right;
+        margin-top: 20px;
+        font-size: 1.3em;
+        color: #28a745;
+        font-weight: bold;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="nav">
+    <a href="{{ url_for('user_dashboard') }}">Browse Ice Creams</a>
+    <a href="{{ url_for('my_bookings') }}">My Bookings</a>
+    <a href="{{ url_for('user_logout') }}">Logout</a>
+</div>
+
+<div class="header">
+    <h1>My Bookings</h1>
+</div>
+
+{% if bookings %}
+    <table>
+        <thead>
+            <tr>
+                <th>Booking ID</th>
+                <th>Ice Cream</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Total</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+                <tr>
+                    <td>#{{ booking.id }}</td>
+                    <td>{{ booking.ice_cream_name }}</td>
+                    <td>{{ booking.quantity }}</td>
+                    <td>${{ "%.2f"|format(booking.price) }}</td>
+                    <td>${{ "%.2f"|format(booking.total) }}</td>
+                    <td>{{ booking.date }}</td>
+                    <td><span class="status">{{ booking.status }}</span></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    <div class="total-section">
+        Total Amount: ${{ "%.2f"|format(bookings|sum(attribute='total')) }}
+    </div>
+{% else %}
+    <p style="text-align: center; color: #666; padding: 40px; font-size: 1.2em;">
+        You haven't made any bookings yet. Browse ice creams and place your first order!
+    </p>
+    <div style="text-align: center;">
+        <a href="{{ url_for('user_dashboard') }}" class="btn">Browse Ice Creams</a>
+    </div>
+{% endif %}
+{% endblock %}
